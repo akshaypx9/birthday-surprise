@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Babe💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to top right, #ff758c, #ff7eb3);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Sections */
+.section {
+  padding: 30px 20px;
+}
+
+/* Title */
+h1 {
+  font-size: 26px;
+}
+
+/* Slideshow */
+.slideshow img {
+  width: 90%;
+  max-width: 300px;
+  border-radius: 15px;
+}
+
+/* Chat style */
+.chat {
+  max-width: 320px;
+  margin: auto;
+}
+
+.msg {
+  padding: 10px;
+  margin: 8px;
+  border-radius: 15px;
+}
+
+.me {
+  background: #ff4b5c;
+  text-align: right;
+}
+
+.her {
+  background: #ffffff;
+  color: black;
+  text-align: left;
+}
+
+/* Timeline */
+.timeline {
+  border-left: 3px solid white;
+  margin: 20px auto;
+  max-width: 300px;
+}
+
+.event {
+  margin: 15px;
+  text-align: left;
+}
+
+/* Cake */
+.cake {
+  font-size: 60px;
+  cursor: pointer;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-600px); opacity:0;}
+}
+</style>
+</head>
+
+<body onclick="startAll()">
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- TITLE -->
+<div class="section">
+<h1>Happy Birthday Babe🎂💖</h1>
+<h1>I Love You Baby💖</h1>
+<p>Tap anywhere to start magic ✨</p>
+</div>
+
+<!-- SLIDESHOW -->
+<div class="section slideshow">
+<img id="slide" src="photo1.JPG">
+</div>
+
+<!-- CHAT -->
+<div class="section chat">
+<div class="msg me">Hey babe ❤️</div>
+<div class="msg her">Haan bolo 😊</div>
+<div class="msg me">Today is special 🎂</div>
+<div class="msg her">Why? 😍</div>
+<div class="msg me">Because you were born 💖</div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section">
+<h2>Our Journey 💕</h2>
+<div class="timeline">
+  <div class="event">💫 I saw you, you were 14 years old</div>
+  <div class="event">🍟One day, I got really drunk and told babe all my feelings. </div>
+  <div class="event">🏫 our months later, babe said we would meet, but</div>
+  <div class="event">📍 19.07.2019 we met, and when I saw babe, I was surprised that it was real</div>
+  <div class="event">❤️ We have gone through many ups and downs—some really bad phases and some beautiful ones</div>
+  <div class="event">❤️ from today, 23.03.2026, I will try my best and always try to put a smile on babe’s cute face.</div>
+</div>
+</div>
+
+<!-- CAKE -->
+<div class="section">
+<div class="cake" onclick="cutCake()">🎂</div>
+<p>Tap cake to cut 🎉</p>
+</div>
+
+<script>
+let started = false;
+
+/* Start everything */
+function startAll() {
+  if (!started) {
+    document.getElementById("music").play();
+    startHearts();
+    startSlideshow();
+    started = true;
+  }
+}
+
+/* Hearts */
+function startHearts() {
+  setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random()*100+"vw";
+    h.style.bottom = "0px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },300);
+}
+
+/* Slideshow */
+let images = ["photo1.JPG","photo2.JPG","photo3.JPG"];
+let i = 0;
+function startSlideshow() {
+  setInterval(()=>{
+    i = (i+1)%images.length;
+    document.getElementById("slide").src = images[i];
+  },2000);
+}
+
+/* Cake */
+function cutCake() {
+  alert("🎉 Cake cut! Happy Birthday My Love 💖");
+}
+</script>
+
+</body>
+</html>
